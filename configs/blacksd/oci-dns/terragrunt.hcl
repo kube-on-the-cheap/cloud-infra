@@ -13,7 +13,7 @@ dependency "email" {
 
 inputs = {
   # Cloudflare zone
-  domain_name = "blacksd.tech"
+  domain_name = "blacksd.dev"
 
   # DigitalOcean project
   project_name = "Kube, on the cheap"

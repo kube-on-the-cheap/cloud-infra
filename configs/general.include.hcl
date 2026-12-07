@@ -19,7 +19,7 @@ locals {
     region     = "europe-west3"
     project_id = local.project_details.short_form
   }
-  domain_name                = "blacksd.tech"
+  domain_name                = "blacksd.dev"
   cloud_email_subdomain_name = format("mail.cloud.%s", local.domain_name)
 }
 

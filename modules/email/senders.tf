@@ -1,6 +1,8 @@
 resource "oci_email_sender" "notifications" {
   compartment_id = oci_identity_compartment.email.id
   email_address  = format("notifications@%s", var.email_subdomain_name)
+
+  depends_on = [oci_email_email_domain.this] # INFO: the sender binds to its email domain (DKIM) only if the domain exists at creation
   # defined_tags = {"Operations.CostCenter"= "42"}
   # freeform_tags = {"Department"= "Finance"}
 }
@@ -8,6 +10,8 @@ resource "oci_email_sender" "notifications" {
 resource "oci_email_sender" "do_not_reply" {
   compartment_id = oci_identity_compartment.email.id
   email_address  = format("do-not-reply@%s", var.email_subdomain_name)
+
+  depends_on = [oci_email_email_domain.this] # INFO: the sender binds to its email domain (DKIM) only if the domain exists at creation
   # defined_tags = {"Operations.CostCenter"= "42"}
   # freeform_tags = {"Department"= "Finance"}
 }

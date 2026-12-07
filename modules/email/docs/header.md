@@ -11,7 +11,7 @@ SMTP_SERVER=$(terragrunt output -json | jq -r '.email_submission_endpoints.value
 SMTP_USERNAME=$(terragrunt output -json | jq -r '.email_submission_credentials_user_sender.value.username')
 SMTP_PASSWORD=$(terragrunt output -json | jq -r '.email_submission_credentials_user_sender.value.password')
 
-AUTHORIZED_SENDER="<authorized_sender>@mail.cloud.blacksd.tech"
+AUTHORIZED_SENDER="<authorized_sender>@mail.cloud.blacksd.dev"
 
 nix run nixpkgs#swaks -- --pipeline -tls --to '<valid_recipient>@gmail.com' \
 --server ${SMTP_SERVER} --port 587 \
