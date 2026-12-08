@@ -11,15 +11,17 @@ TODO: explain the subnetting logic.
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_oci"></a> [oci](#requirement\_oci) | ~>7.27 |
+| <a name="requirement_local"></a> [local](#requirement\_local) | ~> 2.9 |
+| <a name="requirement_oci"></a> [oci](#requirement\_oci) | ~> 9.15 |
+| <a name="requirement_tls"></a> [tls](#requirement\_tls) | ~> 4.4 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_local"></a> [local](#provider\_local) | 2.5.2 |
-| <a name="provider_oci"></a> [oci](#provider\_oci) | 6.26.0 |
-| <a name="provider_tls"></a> [tls](#provider\_tls) | 4.0.6 |
+| <a name="provider_local"></a> [local](#provider\_local) | 2.9.1 |
+| <a name="provider_oci"></a> [oci](#provider\_oci) | 9.15.0 |
+| <a name="provider_tls"></a> [tls](#provider\_tls) | 4.4.2 |
 
 ## Resources
 
