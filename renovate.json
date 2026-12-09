@@ -1,0 +1,45 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "enabledManagers": ["terraform"],
+  "packageRules": [
+    {
+      "description": "Terraform providers: bump constraints so they never fall behind, one PR per provider across all modules",
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["provider", "required_provider"],
+      "rangeStrategy": "bump",
+      "groupName": "terraform provider {{depName}}",
+      "additionalBranchPrefix": "terraform/",
+      "addLabels": ["terraform"],
+      "commitMessageTopic": "{{depName}} Terraform provider"
+    },
+    {
+      "description": "Flag major updates, which may need code changes and a fresh plan",
+      "matchManagers": ["terraform"],
+      "matchUpdateTypes": ["major"],
+      "commitMessagePrefix": "MAJOR: "
+    }
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 5am on monday"]
+  },
+  "prConcurrentLimit": 10,
+  "prHourlyLimit": 5,
+  "branchPrefix": "renovate/",
+  "commitMessagePrefix": "chore(deps):",
+  "semanticCommits": "enabled",
+  "dependencyDashboard": {
+    "enabled": true,
+    "title": "Dependency Dashboard"
+  },
+  "rebaseWhen": "behind-base-branch",
+  "separateMajorMinor": true,
+  "schedule": [
+    "after 10pm every weekday",
+    "before 5am every weekday",
+    "every weekend"
+  ]
+}
