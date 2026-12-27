@@ -3,7 +3,7 @@ terraform {
   required_providers {
     digitalocean = {
       source  = "digitalocean/digitalocean"
-      version = "~> 2.109"
+      version = "~> 2.115"
     }
     cloudflare = {
       source  = "cloudflare/cloudflare"
