@@ -7,7 +7,7 @@ terraform {
     }
     google = {
       source  = "hashicorp/google"
-      version = "6.21.0"
+      version = "8.12.0"
     }
   }
   backend "gcs" {}
