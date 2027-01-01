@@ -3,7 +3,7 @@ terraform {
   required_providers {
     grafana = {
       source  = "grafana/grafana"
-      version = "~>3.22"
+      version = "~> 3.25"
     }
     oci = {
       source  = "oracle/oci"
