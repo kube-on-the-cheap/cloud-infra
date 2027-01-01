@@ -31,5 +31,14 @@ inputs = {
       lifecycle            = "90 days, delete"
       create_s3_access_key = true
     }
+    # Nightly pg_dump copies from the understairs homelab cluster. It cannot read
+    # OCI Vault (InstancePrincipal is OKE-only), so its key is delivered with SOPS.
+    "understairs-postgres" = {
+      storage_tier                  = "Standard"
+      versioning                    = "Disabled"
+      lifecycle                     = "30 days, delete"
+      create_s3_access_key          = true
+      store_s3_credentials_in_vault = false
+    }
   }
 }
