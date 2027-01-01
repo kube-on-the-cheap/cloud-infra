@@ -6,7 +6,7 @@ terraform {
     }
     oci = {
       source  = "oracle/oci"
-      version = "~>7.27"
+      version = "~> 7.32"
     }
   }
   backend "gcs" {}
