@@ -39,8 +39,8 @@ locals {
   age_key = join("", [for line in split("\n", sops_decrypt_file("./freeloader.agekey.sops")) : line if !startswith(line, "#")])
 }
 inputs = {
-  flux_version          = "2.7.x"
-  flux_operator_version = "0.37.1"
+  flux_version          = "2.10.x"
+  flux_operator_version = "0.66.0"
   cilium_version        = "1.18.5"
   sync = {
     repo = "https://github.com/kube-on-the-cheap/platform"
